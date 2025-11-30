@@ -2,97 +2,69 @@
 const selectorParser = require("postcss-selector-parser");
 const prefixer = require("postcss-prefix-selector");
 
-// ------------------------------------------------------------
-// Adding a rule checklist :
-// - [ ] type to the RULES Set
-// - [ ] corresponding level to the level object
-// - [ ] corresponding message to the warnMessage function
-// - [ ] new case to the selectorLinter function
-// ------------------------------------------------------------
-
 /**
- * rules to enforce. Remove from Set to disable.
- *
- * - "tag" - Avoid HTML tag selectors.
- * - "universal" - Avoid universal selector.
- * - "root" - Avoid :root. For variables, use a parent element instead.
- */
-const RULES = new Set(["tag", "universal", "root" /** add a new rule here */]);
-
-/**
- * The selector used for application isolation (single-spa container).
+ * the selector used for global css isolation (single-spa container).
  */
 const PREFIX = "#single-spa-application\\:\\@org-name\\/project-name";
 
 /**
- * the link to the BEM documentation.
+ * level of severity for the selector linter.
+ * do not apply on css modules. they will always throw.
+ * - error : block the build/file.
+ * - warn : continue the build.
+ *
+ * @type {"warn" | "error"}
  */
-const LINK = "https://getbem.com/introduction/";
-
-const warnMessage = (type, name) => {
-    const messages = {
-        tag: `"${name}" - Avoid HTML tag selectors. Consider using BEM methodology`,
-        universal: `"*" - Avoid universal selector`,
-        root: `" :root" - Avoid :root. For variables, use a parent element instead`,
-        //...
-        // add a new message here
-    };
-    return `\n\n${messages[type]} See: ${LINK}`;
-};
-
-const levels = {
-    tag: "warn",
-    universal: "warn",
-    root: "warn",
-    //...
-    // add a level for new rule here
-};
+const LEVEL = "warn";
 
 /**
- * check if a selector is pure class-based in order to skip it.
+ * forbidden selectors.
  *
- * e.g pure : .foo, .foo.bar, .foo .bar, .foo > .bar
+ * add new tags here to filter them.
  */
-const isPureClassSelector = (selector) => {
-    // replacing all whitespace with a single space (single space is operational) + trim
-    const cleaned = selector.replace(/\s+/g, " ").trim();
-    // pure when starts with . and only contains ., alphanumeric, -, _, whitespace, >, +, ~
-    return cleaned.startsWith(".") && /^[.\w\-_\s>+~,]+$/.test(cleaned);
-};
+const FORBIDDEN = new Set(["html", "body", "*"]);
+
+const isClassSelector = (selector) => selector.trim().startsWith(".");
+const isIdSelector = (selector) => selector.trim().startsWith("#");
 
 const selectorLinter = () => ({
     postcssPlugin: "postcss-selector-linter",
+    // 1. called once per file scss css file
     prepare(result) {
         return {
+            // 2. called for each rule in file
             Rule(rule) {
-                // skip keyframes and pure class selectors
-                if (rule.parent?.name === "keyframes") return;
-                if (isPureClassSelector(rule.selector)) return;
+                if (isClassSelector(rule.selector)) return;
+                if (isIdSelector(rule.selector)) return;
 
-                const levelCbs = {
-                    error: (node) => {
-                        throw new Error(warnMessage(node.type, node.value));
+                const logLevels = {
+                    warn: (...args) => {
+                        result.warn(...args);
                     },
-                    warn: (node) => result.warn(warnMessage(node.type, node.value), { node: rule }),
-                    info: (node) => console.log(warnMessage(node.type, node.value), { node: rule }),
+                    error: (...args) => {
+                        throw rule.error(...args);
+                    },
                 };
 
+                const log = logLevels[LEVEL];
+
+                // 3. parse the rule selector (e.g : html > .card)
                 selectorParser((selectors) => {
-                    // walking the AST => visiting each node in the selector
+                    // 4. walk the selector tree ( class, combinator, tag, etc )
                     selectors.walk((node) => {
-                        switch (node.type) {
-                            case "tag":
-                                if (RULES.has("tag")) levelCbs[levels.tag](node);
-                                break;
-                            case "universal":
-                                if (RULES.has("universal")) levelCbs[levels.universal](node);
-                                break;
-                            case "pseudo":
-                                if (RULES.has("root") && node.value === ":root")
-                                    levelCbs[levels.root]({ type: "root", value: node.value });
-                                break;
-                            // ...
-                            // add a new case here
+                        let forbidden = null;
+
+                        if (node.type === "universal") {
+                            forbidden = "*";
+                        } else if (node.type === "tag" && FORBIDDEN.has(node.value)) {
+                            forbidden = node.value;
+                        }
+
+                        if (forbidden) {
+                            log(`Selector "${forbidden}" is forbidden (breaks microfrontend isolation)`, {
+                                plugin: "postcss-selector-linter",
+                                node: rule,
+                            });
                         }
                     });
                 }).processSync(rule.selector);
@@ -104,5 +76,5 @@ const selectorLinter = () => ({
 selectorLinter.postcss = true;
 
 module.exports = {
-    plugins: [selectorLinter, prefixer({ prefix: PREFIX, exclude: ["body", "html", ":root"] })],
+    plugins: [selectorLinter, prefixer({ prefix: PREFIX })],
 };

@@ -2,6 +2,12 @@
 // VALID SELECTORS — Beautiful BEM styles
 // ═══════════════════════════════════════════════════════════════════════════
 
+// :root selector (BAD)
+:root {
+    --color-primary: #7c3aed;
+    --color-secondary: #0ea5e9;
+}
+
 .cosmos {
     position: fixed;
     inset: 0;
