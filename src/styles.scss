@@ -1,0 +1,235 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// VALID SELECTORS — Beautiful BEM styles
+// ═══════════════════════════════════════════════════════════════════════════
+
+.cosmos {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+
+    &__glow {
+        position: absolute;
+        width: 60vw;
+        height: 60vw;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.4;
+        animation: drift 20s ease-in-out infinite;
+
+        &--top {
+            top: -20%;
+            right: -10%;
+            background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+        }
+
+        &--bottom {
+            bottom: -30%;
+            left: -20%;
+            background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+        }
+    }
+}
+
+@keyframes drift {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(30px, -20px) scale(1.1);
+    }
+}
+
+.container {
+    min-height: 100vh;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.header {
+    text-align: center;
+
+    &__title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 8vw, 5rem);
+        font-weight: 300;
+        letter-spacing: 0.1em;
+        color: #f8fafc;
+        text-shadow: 0 0 60px rgba(124, 58, 237, 0.5);
+        margin: 0;
+    }
+
+    &__tagline {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 300;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        margin-top: 0.5rem;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(124, 58, 237, 0.3);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(124, 58, 237, 0.1);
+    }
+
+    &__icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    &__title {
+        font-family: "Outfit", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #e2e8f0;
+        margin: 0 0 0.5rem;
+    }
+
+    &__text {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 300;
+        color: #94a3b8;
+        line-height: 1.6;
+        margin: 0;
+
+        code {
+            font-family: "SF Mono", "Fira Code", monospace;
+            font-size: 0.75rem;
+            background: rgba(124, 58, 237, 0.2);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            color: #c4b5fd;
+        }
+    }
+
+    &--warning {
+        border-color: rgba(251, 191, 36, 0.15);
+
+        .card__icon {
+            color: #fbbf24;
+        }
+    }
+}
+
+.footer {
+    text-align: center;
+    margin-top: auto;
+
+    &__text {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.8rem;
+        color: #64748b;
+
+        code {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+            color: #94a3b8;
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INVALID SELECTORS — These will trigger linting warnings
+// ═══════════════════════════════════════════════════════════════════════════
+
+.zzzzzz {
+    li {
+        list-style: none;
+    }
+}
+
+// Tag selectors (BAD)
+body {
+    background: #0a0a0f;
+    color: #f8fafc;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+main {
+    position: relative;
+}
+
+article {
+    display: block;
+}
+
+// ID selectors (BAD)
+#app-root {
+    min-height: 100vh;
+}
+
+#main-header {
+    position: sticky;
+}
+
+// Universal selector (BAD)
+* {
+    box-sizing: inherit;
+}
+
+// :root selector (BAD)
+:root {
+    --color-primary: #7c3aed;
+    --color-secondary: #0ea5e9;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// COMPLEX SELECTORS — Testing prefixer with combinators
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Multiple selectors (comma)
+.card,
+.button {
+    transition: all 0.2s ease;
+}
+
+// Descendant combinator
+.card p {
+    margin-bottom: 0.5rem;
+}
+
+// Child combinator
+.header > h1 {
+    font-weight: 300;
+}
+
+// Adjacent sibling
+.card + .card {
+    margin-top: 1rem;
+}
+
+// General sibling
+.header ~ .footer {
+    margin-top: auto;
+}

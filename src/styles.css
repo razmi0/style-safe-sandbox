@@ -1,0 +1,137 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   VALID SELECTORS — Beautiful BEM styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+}
+
+.badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge--success {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.2);
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.badge--error {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.2);
+    background: rgba(248, 113, 113, 0.1);
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1) 50%, transparent);
+    margin: 2rem 0;
+}
+
+.tooltip {
+    position: relative;
+}
+
+.tooltip__content {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    background: #1e1e2e;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.tooltip:hover .tooltip__content {
+    opacity: 1;
+}
+
+.glow-text {
+    background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glow-text--animate {
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INVALID SELECTORS — These will trigger linting warnings
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Tag selectors (BAD) */
+h1 {
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+code {
+    font-family: inherit;
+}
+
+section {
+    display: block;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* ID selectors (BAD) */
+#page-wrapper {
+    display: contents;
+}
+
+#navigation {
+    z-index: 100;
+}
+
+/* Universal selector (BAD) */
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+/* :root selector (BAD) */
+:root {
+    --font-sans: "Outfit", system-ui, sans-serif;
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+}

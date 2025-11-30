@@ -1,0 +1,46 @@
+// Valid selectors (scoped)
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.button--primary {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: white;
+
+    &:hover {
+        box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    }
+}
+
+.button--secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+}
+
+.button__icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+// Invalid selectors (warnings + global!)
+button {
+    font-family: inherit;
+}
+
+svg {
+    fill: currentColor;
+}

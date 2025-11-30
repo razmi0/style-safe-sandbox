@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Lumina — PostCSS Linter</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@300;400;500&display=swap"
+            rel="stylesheet" />
+    </head>
+    <body>
+        <div id="single-spa-application:@org-name/project-name">
+            <div class="cosmos">
+                <div class="cosmos__glow cosmos__glow--top"></div>
+                <div class="cosmos__glow cosmos__glow--bottom"></div>
+            </div>
+
+            <main class="container">
+                <header class="header">
+                    <h1 class="header__title">Lumina</h1>
+                    <p class="header__tagline">PostCSS Selector Linting</p>
+                </header>
+
+                <section class="cards">
+                    <article class="card">
+                        <div class="card__icon">✓</div>
+                        <h2 class="card__title">BEM Classes</h2>
+                        <p class="card__text">
+                            Use <code>.block__element--modifier</code> for maintainable, scoped styles.
+                        </p>
+                    </article>
+
+                    <article class="card card--warning">
+                        <div class="card__icon">⚠</div>
+                        <h2 class="card__title">Tag Selectors</h2>
+                        <p class="card__text">
+                            Avoid <code>div</code>, <code>section</code>, <code>p</code> — they leak globally.
+                        </p>
+                    </article>
+
+                    <article class="card card--warning">
+                        <div class="card__icon">⚠</div>
+                        <h2 class="card__title">ID Selectors</h2>
+                        <p class="card__text">Skip <code>#header</code> — IDs have too much specificity.</p>
+                    </article>
+
+                    <article class="card card--warning">
+                        <div class="card__icon">⚠</div>
+                        <h2 class="card__title">Universal & :root</h2>
+                        <p class="card__text">Avoid <code>*</code> and <code>:root</code> in component styles.</p>
+                    </article>
+                </section>
+
+                <!-- CSS Modules Demo -->
+                <section class="cards" style="margin-top: 2rem">
+                    <article data-module="card">
+                        <h2 data-module="card-title">CSS Module Card</h2>
+                        <p>This card uses hashed class names from Card.module.scss</p>
+                    </article>
+                </section>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem">
+                    <button data-module="button-primary">Primary Button</button>
+                    <button data-module="button-secondary">Secondary Button</button>
+                </div>
+
+                <footer class="footer">
+                    <p class="footer__text">Run <code>npm run build</code> to see linting warnings</p>
+                </footer>
+            </main>
+        </div>
+        <script src="/dist/bundle.js"></script>
+    </body>
+</html>
